@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" aria-label="BJJ Peace Coalition">
+  <g fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- outer lotus petals (16) -->
+    <g id="petals">
+      <path d="M200 30 C 218 60 218 90 200 110 C 182 90 182 60 200 30 Z" />
+    </g>
+    <use href="#petals" transform="rotate(22.5 200 200)" />
+    <use href="#petals" transform="rotate(45 200 200)" />
+    <use href="#petals" transform="rotate(67.5 200 200)" />
+    <use href="#petals" transform="rotate(90 200 200)" />
+    <use href="#petals" transform="rotate(112.5 200 200)" />
+    <use href="#petals" transform="rotate(135 200 200)" />
+    <use href="#petals" transform="rotate(157.5 200 200)" />
+    <use href="#petals" transform="rotate(180 200 200)" />
+    <use href="#petals" transform="rotate(202.5 200 200)" />
+    <use href="#petals" transform="rotate(225 200 200)" />
+    <use href="#petals" transform="rotate(247.5 200 200)" />
+    <use href="#petals" transform="rotate(270 200 200)" />
+    <use href="#petals" transform="rotate(292.5 200 200)" />
+    <use href="#petals" transform="rotate(315 200 200)" />
+    <use href="#petals" transform="rotate(337.5 200 200)" />
+
+    <!-- dots between petals -->
+    <g fill="#111" stroke="none">
+      <circle cx="200" cy="18" r="3.5" />
+      <circle cx="200" cy="382" r="3.5" />
+      <circle cx="18" cy="200" r="3.5" />
+      <circle cx="382" cy="200" r="3.5" />
+      <circle cx="71" cy="71" r="3.5" />
+      <circle cx="329" cy="71" r="3.5" />
+      <circle cx="71" cy="329" r="3.5" />
+      <circle cx="329" cy="329" r="3.5" />
+    </g>
+
+    <!-- inner circle -->
+    <circle cx="200" cy="200" r="95" />
+
+    <!-- inverted triangle -->
+    <polygon points="200,290 115,150 285,150" />
+
+    <!-- peace sign -->
+    <circle cx="200" cy="215" r="32" />
+    <line x1="200" y1="183" x2="200" y2="247" />
+    <line x1="200" y1="215" x2="177.4" y2="237.6" />
+    <line x1="200" y1="215" x2="222.6" y2="237.6" />
+  </g>
+</svg>
