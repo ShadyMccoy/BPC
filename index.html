@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BJJ Peace Coalition</title>
+  <meta name="description" content="Healthy training culture matters. An anonymous survey on women's safety and inclusion in Brazilian Jiu-Jitsu." />
+  <meta property="og:title" content="BJJ Peace Coalition" />
+  <meta property="og:description" content="Healthy training culture matters. An anonymous survey on women's safety and inclusion in BJJ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f4f1ea',
+            'cream-deep': '#ebe6dc',
+            ink: '#111111',
+            muted: '#5a544b',
+            rule: '#cfc8ba',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html, body { @apply bg-cream text-ink font-sans antialiased; }
+    }
+    @layer components {
+      .divider {
+        @apply relative block w-20 h-px bg-ink/50 mx-auto my-8;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        @apply absolute top-1/2 w-[5px] h-[5px] bg-ink rounded-full -translate-y-1/2;
+      }
+      .divider::before { left: -14px; }
+      .divider::after  { right: -14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="text-center px-6 pt-16 pb-4">
+    <img
+      src="assets/logo.svg"
+      alt="BJJ Peace Coalition emblem"
+      class="mx-auto w-36 sm:w-44 h-auto mb-6"
+    />
+    <h1 class="font-serif text-3xl sm:text-4xl tracking-wider">BJJ Peace Coalition</h1>
+    <p class="mt-2 text-xs sm:text-sm tracking-[0.2em] uppercase text-muted">
+      Healthy training culture matters
+    </p>
+    <span class="divider" aria-hidden="true"></span>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-6 pb-16">
+    <section class="text-center">
+      <h2 class="font-serif italic text-xl sm:text-2xl my-6">
+        To the women of Jiu-Jitsu,
+      </h2>
+
+      <div class="text-left space-y-4 leading-relaxed">
+        <p>Healthy culture in BJJ doesn't happen by accident.</p>
+        <p>Women's safety and inclusion within the sport has often fallen short.</p>
+        <p>Most academy owners want to provide a safe and inclusive environment for women, but many don't yet have the tools, education, or feedback to fully understand women's experiences.</p>
+        <p>We can help them — and we can help the future of this sport.</p>
+        <p>Healthy training culture matters. Your voice and experiences matter.</p>
+        <p>Ladies, you can help by filling out this anonymous 10–15 minute survey about your experiences, safety, and inclusion within your BJJ academy.</p>
+      </div>
+
+      <p class="font-semibold tracking-wide mt-10">
+        Help create the change you want to see.
+      </p>
+
+      <div class="mt-8">
+        <a
+          href="https://www.surveymonkey.com/r/KYV5N7N"
+          target="_blank"
+          rel="noopener"
+          class="inline-block border-[1.5px] border-ink bg-ink text-cream px-8 py-4 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:bg-transparent hover:text-ink"
+        >
+          Take the Anonymous Survey
+        </a>
+      </div>
+
+      <p class="mt-5 text-sm text-muted break-words">
+        Or copy/paste:<br />
+        <a href="https://www.surveymonkey.com/r/KYV5N7N" target="_blank" rel="noopener" class="underline-offset-4 hover:underline">
+          https://www.surveymonkey.com/r/KYV5N7N
+        </a>
+      </p>
+    </section>
+
+    <section class="border-t border-rule mt-16 pt-10 text-center">
+      <h2 class="font-serif italic text-xl">Stay in the loop</h2>
+      <p class="text-muted text-sm mt-2 mb-5">
+        Occasional updates on the coalition's work — no spam, unsubscribe anytime.
+      </p>
+      <!-- TODO: swap action with your Buttondown / Mailchimp / Formspree endpoint -->
+      <form
+        action="https://formspree.io/f/your-id"
+        method="POST"
+        class="flex flex-wrap gap-2 justify-center"
+      >
+        <label for="email" class="sr-only">Email address</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          required
+          placeholder="you@example.com"
+          class="flex-1 min-w-[240px] max-w-xs px-4 py-3 border-[1.5px] border-ink bg-transparent text-sm focus:outline-none focus:bg-white"
+        />
+        <button
+          type="submit"
+          class="px-6 py-3 border-[1.5px] border-ink bg-ink text-cream text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:bg-transparent hover:text-ink"
+        >
+          Subscribe
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-rule bg-cream-deep text-muted text-xs uppercase tracking-[0.1em] text-center py-8">
+    &copy; <span id="year"></span> BJJ Peace Coalition
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
