@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BPC — Logo Treatment Mockups</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#000000',
+            paper: '#ffffff',
+            muted: '#6b6b6b',
+            rule: '#e5e5e5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html, body { @apply bg-paper text-ink font-sans antialiased; }
+    }
+    @layer components {
+      .divider {
+        @apply relative block w-16 h-px bg-ink/60 mx-auto my-5;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        @apply absolute top-1/2 w-[4px] h-[4px] bg-ink rounded-full -translate-y-1/2;
+      }
+      .divider::before { left: -12px; }
+      .divider::after  { right: -12px; }
+
+      .mockup-label {
+        @apply max-w-2xl mx-auto px-6 mt-16 mb-2 text-[10px] tracking-[0.22em] uppercase text-muted border-b border-rule pb-2;
+      }
+      .mockup-note {
+        @apply max-w-2xl mx-auto px-6 mb-4 text-xs text-muted italic;
+      }
+    }
+    /* Option 1: watermark */
+    .watermark-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .watermark-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/logoBlackTransparent.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 280px auto;
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .watermark-section > * { position: relative; z-index: 1; }
+
+    /* Option 3: hover flourish */
+    .flourish-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .flourish-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/logoWhiteTransparent.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 80% auto;
+      opacity: 0;
+      transition: opacity 300ms ease;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .flourish-btn:hover::before {
+      opacity: 0.18;
+    }
+    .flourish-btn:hover {
+      /* invert: on hover button goes white-bg, so use black logo */
+    }
+    .flourish-btn-dark:hover::before {
+      background-image: url('assets/logoBlackTransparent.png');
+    }
+
+    .email-wrap {
+      position: relative;
+    }
+    .email-wrap::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      transform: translateY(-50%);
+      background-image: url('assets/logoBlackTransparent.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0;
+      transition: opacity 250ms ease;
+      pointer-events: none;
+    }
+    .email-wrap:focus-within::after {
+      opacity: 0.35;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="text-center px-6 pt-8 pb-2">
+    <h1 class="font-serif text-2xl tracking-wider">Logo Treatment Mockups</h1>
+    <p class="mt-1 text-[10px] tracking-[0.22em] uppercase text-muted">
+      Three options for transparent logo use
+    </p>
+    <span class="divider" aria-hidden="true"></span>
+  </header>
+
+  <!-- ============================================================= -->
+  <!-- OPTION 1: Faint watermark behind each section                  -->
+  <!-- ============================================================= -->
+  <div class="mockup-label">Option 1 — Faint watermark behind each section</div>
+  <p class="mockup-note">
+    Large logo ghosted at ~5% opacity, centered behind the text. Subtle "letterpress" feel.
+  </p>
+
+  <main class="max-w-2xl w-full mx-auto px-6 pb-6">
+    <section class="text-center watermark-section py-6">
+      <h2 class="font-serif italic text-lg sm:text-xl mb-4">
+        To the women of Jiu-Jitsu,
+      </h2>
+      <div class="text-left space-y-3 leading-snug text-[15px] sm:text-base">
+        <p>Healthy culture in BJJ doesn't happen by accident.</p>
+        <p class="font-serif text-xl sm:text-2xl leading-snug text-center py-2">
+          &ldquo;Women's safety and inclusion within the sport has often fallen short.&rdquo;
+        </p>
+        <p>Ladies, you can help by filling out this anonymous 10–15 minute survey about your experiences, safety, and inclusion within your BJJ academy.</p>
+      </div>
+      <p class="font-semibold tracking-wide mt-6 text-sm sm:text-base">
+        Help create the change you want to see.
+      </p>
+      <div class="mt-4">
+        <a href="#" class="inline-block border-[1.5px] border-ink bg-ink text-paper px-7 py-3 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:bg-paper hover:text-ink">
+          Take the Anonymous Survey
+        </a>
+      </div>
+    </section>
+
+    <section class="border-t border-rule mt-6 pt-5 text-center watermark-section py-6">
+      <h2 class="font-serif italic text-lg">Stay in the loop</h2>
+      <p class="text-muted text-xs mt-1 mb-3">
+        Occasional updates on the coalition's work — no spam, unsubscribe anytime.
+      </p>
+      <form class="flex flex-wrap gap-2 justify-center">
+        <input type="email" placeholder="you@example.com"
+          class="flex-1 min-w-[220px] max-w-xs px-4 py-2.5 border-[1.5px] border-ink bg-transparent text-sm focus:outline-none focus:bg-white" />
+        <button type="button" class="px-5 py-2.5 border-[1.5px] border-ink bg-ink text-paper text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:bg-paper hover:text-ink">
+          Subscribe
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============================================================= -->
+  <!-- OPTION 2: Small emblem above each section heading              -->
+  <!-- ============================================================= -->
+  <div class="mockup-label">Option 2 — Small emblem above each section heading</div>
+  <p class="mockup-note">
+    Tiny emblem "stamps" each section like a letterhead. More identity, more presence.
+  </p>
+
+  <main class="max-w-2xl w-full mx-auto px-6 pb-6">
+    <section class="text-center">
+      <img src="assets/logoBlackTransparent.png" alt=""
+           class="mx-auto w-10 h-10 object-contain mb-2 opacity-80" />
+      <h2 class="font-serif italic text-lg sm:text-xl mb-4">
+        To the women of Jiu-Jitsu,
+      </h2>
+      <div class="text-left space-y-3 leading-snug text-[15px] sm:text-base">
+        <p>Healthy culture in BJJ doesn't happen by accident.</p>
+        <p class="font-serif text-xl sm:text-2xl leading-snug text-center py-2">
+          &ldquo;Women's safety and inclusion within the sport has often fallen short.&rdquo;
+        </p>
+        <p>Ladies, you can help by filling out this anonymous 10–15 minute survey about your experiences, safety, and inclusion within your BJJ academy.</p>
+      </div>
+      <p class="font-semibold tracking-wide mt-6 text-sm sm:text-base">
+        Help create the change you want to see.
+      </p>
+      <div class="mt-4">
+        <a href="#" class="inline-block border-[1.5px] border-ink bg-ink text-paper px-7 py-3 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:bg-paper hover:text-ink">
+          Take the Anonymous Survey
+        </a>
+      </div>
+    </section>
+
+    <section class="border-t border-rule mt-6 pt-5 text-center">
+      <img src="assets/logoBlackTransparent.png" alt=""
+           class="mx-auto w-8 h-8 object-contain mb-2 opacity-70" />
+      <h2 class="font-serif italic text-lg">Stay in the loop</h2>
+      <p class="text-muted text-xs mt-1 mb-3">
+        Occasional updates on the coalition's work — no spam, unsubscribe anytime.
+      </p>
+      <form class="flex flex-wrap gap-2 justify-center">
+        <input type="email" placeholder="you@example.com"
+          class="flex-1 min-w-[220px] max-w-xs px-4 py-2.5 border-[1.5px] border-ink bg-transparent text-sm focus:outline-none focus:bg-white" />
+        <button type="button" class="px-5 py-2.5 border-[1.5px] border-ink bg-ink text-paper text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:bg-paper hover:text-ink">
+          Subscribe
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============================================================= -->
+  <!-- OPTION 3: Interactive flourish on hover/focus                  -->
+  <!-- ============================================================= -->
+  <div class="mockup-label">Option 3 — Interactive flourish on hover &amp; focus</div>
+  <p class="mockup-note">
+    Hover the survey button: white logo fades in. Click into the email field: black logo appears as a small mark inside it.
+  </p>
+
+  <main class="max-w-2xl w-full mx-auto px-6 pb-12">
+    <section class="text-center">
+      <h2 class="font-serif italic text-lg sm:text-xl mb-4">
+        To the women of Jiu-Jitsu,
+      </h2>
+      <div class="text-left space-y-3 leading-snug text-[15px] sm:text-base">
+        <p>Healthy culture in BJJ doesn't happen by accident.</p>
+        <p class="font-serif text-xl sm:text-2xl leading-snug text-center py-2">
+          &ldquo;Women's safety and inclusion within the sport has often fallen short.&rdquo;
+        </p>
+        <p>Ladies, you can help by filling out this anonymous 10–15 minute survey about your experiences, safety, and inclusion within your BJJ academy.</p>
+      </div>
+      <p class="font-semibold tracking-wide mt-6 text-sm sm:text-base">
+        Help create the change you want to see.
+      </p>
+      <div class="mt-4">
+        <a href="#" class="flourish-btn inline-block border-[1.5px] border-ink bg-ink text-paper px-7 py-3 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:bg-paper hover:text-ink">
+          Take the Anonymous Survey
+        </a>
+      </div>
+    </section>
+
+    <section class="border-t border-rule mt-6 pt-5 text-center">
+      <h2 class="font-serif italic text-lg">Stay in the loop</h2>
+      <p class="text-muted text-xs mt-1 mb-3">
+        Occasional updates on the coalition's work — no spam, unsubscribe anytime.
+      </p>
+      <form class="flex flex-wrap gap-2 justify-center">
+        <div class="email-wrap flex-1 min-w-[220px] max-w-xs">
+          <input type="email" placeholder="you@example.com"
+            class="w-full px-4 py-2.5 pr-10 border-[1.5px] border-ink bg-transparent text-sm focus:outline-none focus:bg-white" />
+        </div>
+        <button type="button" class="flourish-btn px-5 py-2.5 border-[1.5px] border-ink bg-ink text-paper text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:bg-paper hover:text-ink">
+          Subscribe
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-rule text-muted text-[10px] uppercase tracking-[0.18em] text-center py-3">
+    Mockup preview — not the live page
+  </footer>
+
+</body>
+</html>
